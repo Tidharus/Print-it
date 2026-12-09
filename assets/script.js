@@ -46,7 +46,7 @@ for (let turn = 0; turn < slides.length; turn++) {
 
 	//mettre le classement des dots - 0 le premier dot sera a 0
 	if (turn === 0){
-		dot.classList.add("dot_selection");
+		dot.classList.add("dot_selected");
 	}
 
 	//mettre les dots dans le conteneur class="dots"
