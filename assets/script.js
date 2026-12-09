@@ -19,3 +19,13 @@ const slides = [
 
 const flecheGauche = document.querySelector(".arrow--left");
 const flecheDroite = document.querySelector(".arrow--right");
+// console.log(flecheGauche);
+// console.log(flecheDroite);
+
+flecheGauche.addEventListener("click", () => {
+	console.log("clic la flecheGauche");
+});
+
+flecheDroite.addEventListener("click", () => {
+	console.log("clic la fleche droite");
+});
