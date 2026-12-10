@@ -21,14 +21,29 @@ const flecheGauche = document.querySelector(".arrow--left");
 const flecheDroite = document.querySelector(".arrow--right");
 // console.log(flecheGauche);
 // console.log(flecheDroite);
+const bannerImg = document.querySelector(".banner-img");//l'image de la banniere
+//console.log(bannerImg);
+const bannerText = document.querySelector("#banner p"); //le texte de la banniere
+//console.log(bannerText);
 
-flecheGauche.addEventListener("click", () => {
-	console.log("clic la flecheGauche");
-});
+//Modifier Slide avec le button
 
-flecheDroite.addEventListener("click", () => {
-	console.log("clic la fleche droite");
-});
+let indexActuel = 0; // carroussel slide actuel 
+
+
+/********************************************************** */
+// flecheGauche.addEventListener("click", () => {
+// 	console.log("clic la flecheGauche");
+// });
+
+// flecheDroite.addEventListener("click", () => {
+// 	console.log("clic la fleche droite");
+// });
+
+
+
+
+
 
 /******************************************/
 //POINTS BULLET SUR SLIDER
@@ -37,7 +52,7 @@ flecheDroite.addEventListener("click", () => {
 const dotsContainer = document.querySelector(".dots");
 
 // creation tour de boucle par slide
-for (let turn = 0; turn < slides.length; turn++) {
+for (let i = 0; i < slides.length; i++) {
 	//creation de point
 	const dot = document.createElement("div");
 
@@ -45,12 +60,41 @@ for (let turn = 0; turn < slides.length; turn++) {
 	dot.classList.add("dot");
 
 	//mettre le classement des dots - 0 le premier dot sera a 0
-	if (turn === 0){
+	if (i === 0){
 		dot.classList.add("dot_selected");
 	}
 
 	//mettre les dots dans le conteneur class="dots"
 	dotsContainer.appendChild(dot);
 }
+const dots = document.querySelectorAll(".dot"); //recupere tous les elements .dot
 
-console.log(dotsContainer);
+// console.log(dotsContainer);
+// console.log(dots);
+
+
+/********************************************************* */
+//changer l'affichage
+function afficherSlide() {
+	
+	bannerImg.src = `./assets/images/slideshow/${slides[indexActuel].image}`;
+
+	bannerText.innerHTML = slides[indexActuel].tagLine;
+
+		for (const dot of dots) {
+			dot.classList.remove("dot_selected");
+		}
+		dots[indexActuel].classList.add("dot_selected");
+}
+
+/**AFFICHAGE DU SLIDE  */
+
+flecheDroite.addEventListener("click", () => {
+	indexActuel++;        // slide suivante
+	afficherSlide();
+});
+
+flecheGauche.addEventListener("click", () => {
+	indexActuel--;        // slide précédente
+	afficherSlide();
+});
