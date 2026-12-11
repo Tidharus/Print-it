@@ -30,21 +30,6 @@ const bannerText = document.querySelector("#banner p"); //le texte de la bannier
 
 let indexActuel = 0; // carroussel slide actuel 
 
-
-/********************************************************** */
-// flecheGauche.addEventListener("click", () => {
-// 	console.log("clic la flecheGauche");
-// });
-
-// flecheDroite.addEventListener("click", () => {
-// 	console.log("clic la fleche droite");
-// });
-
-
-
-
-
-
 /******************************************/
 //POINTS BULLET SUR SLIDER
 
@@ -90,11 +75,17 @@ function afficherSlide() {
 /**AFFICHAGE DU SLIDE  */
 
 flecheDroite.addEventListener("click", () => {
-	indexActuel++;        // slide suivante
+	indexActuel++;                          // slide suivante
+	if (indexActuel === slides.length) {    // après la dernière (index 4, qui n'existe pas)
+		indexActuel = 0;                     //  retour à la première
+	}
 	afficherSlide();
 });
 
 flecheGauche.addEventListener("click", () => {
-	indexActuel--;        // slide précédente
+	indexActuel--;                          // slide précédente
+	if (indexActuel < 0) {                  // avant la première (index -1, qui n'existe pas)
+		indexActuel = slides.length - 1;     // passage à la dernière (index 3)
+	}
 	afficherSlide();
 });
