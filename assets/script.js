@@ -64,7 +64,7 @@ function afficherSlide() {
 	
 	bannerImg.src = `./assets/images/slideshow/${slides[indexActuel].image}`;
 
-	bannerText.innerHTML = slides[indexActuel].tagLine;
+	bannerText.textContent = slides[indexActuel].tagLine;
 
 		for (const dot of dots) {
 			dot.classList.remove("dot_selected");
@@ -81,6 +81,8 @@ flecheDroite.addEventListener("click", () => {
 	}
 	afficherSlide();
 });
+
+// console.log(slides.length);
 
 flecheGauche.addEventListener("click", () => {
 	indexActuel--;                          // slide précédente
